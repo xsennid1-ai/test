@@ -29,7 +29,90 @@ public class MainActivity extends Activity {
         t.setGravity(Gravity.CENTER); if (bold) t.setTypeface(Typeface.DEFAULT, Typeface.BOLD); return t;
     }
     @Override public void onCreate(Bundle state) {
-        super.onCreate(state);
+        super.private void showSlideshow() {
+    // Hier alle Bildnamen eintragen, ohne Dateiendung
+    int[] photos = {
+        R.drawable.euer_foto,
+        R.drawable.foto1,
+        R.drawable.foto2,
+        R.drawable.foto3
+    };
+
+    final int[] index = {0};
+    Handler handler = new Handler(Looper.getMainLooper());
+
+    LinearLayout box = new LinearLayout(this);
+    box.setOrientation(LinearLayout.VERTICAL);
+    box.setGravity(Gravity.CENTER);
+    box.setPadding(dp(12), dp(12), dp(12), dp(12));
+    box.setBackground(shape(Color.rgb(255,239,246), 20));
+
+    ImageView image = new ImageView(this);
+    image.setImageResource(photos[0]);
+    image.setScaleType(ImageView.ScaleType.FIT_CENTER);
+    box.addView(image, new LinearLayout.LayoutParams(-1, dp(350)));
+
+    TextView counter = text("1 / " + photos.length, 16,
+            Color.rgb(141,49,91), true);
+    box.addView(counter);
+
+    LinearLayout controls = new LinearLayout(this);
+    controls.setGravity(Gravity.CENTER);
+
+    Button previous = new Button(this);
+    previous.setText("Zurück");
+    Button next = new Button(this);
+    next.setText("Weiter ❤️");
+
+    controls.addView(previous);
+    controls.addView(next);
+    box.addView(controls);
+
+    final boolean[] running = {true};
+
+    Runnable slideshow = new Runnable() {
+        @Override
+        public void run() {
+            if (!running[0]) return;
+
+            index[0] = (index[0] + 1) % photos.length;
+            image.setImageResource(photos[index[0]]);
+
+            AlphaAnimation fade = new AlphaAnimation(0f, 1f);
+            fade.setDuration(600);
+            image.startAnimation(fade);
+
+            counter.setText((index[0] + 1) + " / " + photos.length);
+            handler.postDelayed(this, 4000);
+        }
+    };
+
+    previous.setOnClickListener(v -> {
+        index[0] = (index[0] - 1 + photos.length) % photos.length;
+        image.setImageResource(photos[index[0]]);
+        counter.setText((index[0] + 1) + " / " + photos.length);
+    });
+
+    next.setOnClickListener(v -> {
+        index[0] = (index[0] + 1) % photos.length;
+        image.setImageResource(photos[index[0]]);
+        counter.setText((index[0] + 1) + " / " + photos.length);
+    });
+
+    AlertDialog dialog = new AlertDialog.Builder(this)
+            .setTitle("Unsere schönsten Momente ❤️")
+            .setView(box)
+            .setNegativeButton("Schließen", (d, w) -> {})
+            .create();
+
+    dialog.setOnDismissListener(d -> {
+        running[0] = false;
+        handler.removeCallbacks(slideshow);
+    });
+
+    dialog.show();
+    handler.postDelayed(slideshow, 4000);
+        }onCreate(state);
         getWindow().setStatusBarColor(Color.rgb(141,49,91));
         getWindow().setNavigationBarColor(Color.rgb(74,32,56));
         ReminderScheduler.scheduleDaily(this);
