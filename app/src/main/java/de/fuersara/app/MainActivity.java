@@ -50,7 +50,20 @@ public class MainActivity extends Activity {
             R.drawable.euer_foto,
             R.drawable.foto1,
             R.drawable.foto2,
-            R.drawable.foto3
+            R.drawable.foto3,
+            R.drawable.foto4,
+            R.drawable.foto5,
+            R.drawable.foto6,
+            R.drawable.foto7,
+            R.drawable.foto8,
+            R.drawable.foto9,
+            R.drawable.foto10,
+            R.drawable.foto11,
+            R.drawable.foto12,
+            R.drawable.foto13,
+            R.drawable.foto14,
+            R.drawable.foto15,
+            R.drawable.foto16
         };
 
         final int[] index = {0};
