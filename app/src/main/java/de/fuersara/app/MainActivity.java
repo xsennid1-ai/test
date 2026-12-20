@@ -1,4 +1,6 @@
-package de.fuersara.app;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.animation.AlphaAnimation;package de.fuersara.app;
 
 import android.Manifest;
 import android.app.Activity;
